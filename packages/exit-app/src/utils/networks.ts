@@ -27,6 +27,7 @@ export enum NETWORK {
   SHAPE_SEPOLIA = 11011,
   SEI = 1329,
   SEI_TESTNET = 1328,
+  RITUAL = 784,
 }
 
 export const NETWORK_CGW_BASE_URI: Partial<Record<NETWORK, string>> = {
@@ -54,6 +55,7 @@ export const NETWORK_CGW_BASE_URI: Partial<Record<NETWORK, string>> = {
   [NETWORK.SEI_TESTNET]: IS_PRODUCTION
     ? 'https://gateway.sei-safe.protofire.io'
     : 'https://gateway.staging.sei-safe.protofire.io',
+  [NETWORK.RITUAL]: 'https://gateway.safe.protofire.io',
 }
 
 const DEFAULT_MULTICALL_V3_ADDRESS = '0xcA11bde05977b3631167028862bE2a173976CA11'
@@ -71,6 +73,7 @@ export const CUSTOM_MULTICALL_ADDRESSES: Partial<Record<NETWORK, string>> = {
   [NETWORK.SHAPE_SEPOLIA]: DEFAULT_MULTICALL_V3_ADDRESS,
   [NETWORK.SEI]: DEFAULT_MULTICALL_V3_ADDRESS,
   [NETWORK.SEI_TESTNET]: DEFAULT_MULTICALL_V3_ADDRESS,
+  [NETWORK.RITUAL]: '0x2055A30B00555e7cAd48b1756eac4f917781489b',
 }
 
 export function getNetworkRPC(network: NETWORK) {
